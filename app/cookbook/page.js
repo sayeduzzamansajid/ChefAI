@@ -25,19 +25,21 @@ export default async function CookbookPage() {
     .populate("favorites")
     .lean();
 
-  const favorites = (userDoc?.favorites || []).map((r) => ({
-    ...r,
+  const serializeRecipe = (r) => ({
     _id: r._id.toString(),
-  }));
+    title: r.title,
+    slug: r.slug,
+    category: r.category,
+    image: r.image,
+  });
+
+  const favorites = (userDoc?.favorites || []).map(serializeRecipe);
 
   const createdDocs = await Recipe.find({ createdBy: sessionUser.userId })
     .sort({ createdAt: -1 })
     .lean();
 
-  const created = createdDocs.map((r) => ({
-    ...r,
-    _id: r._id.toString(),
-  }));
+  const created = createdDocs.map(serializeRecipe);
 
   return (
     <>
