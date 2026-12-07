@@ -57,7 +57,7 @@ export default function RecipeGeneratorForm() {
           onChange={(e) => setPrompt(e.target.value)}
           disabled={loading}
           placeholder="e.g., Chicken breast, garlic, lemon, olive oil OR Beef Biryani..."
-          className="flex-1 px-5 py-4 rounded-xl border border-stone-300 bg-white shadow-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 disabled:opacity-60"
+          className="flex-1 px-5 py-4 rounded-xl border border-stone-300 bg-white shadow-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 disabled:opacity-60"
         />
         <button
           type="submit"
