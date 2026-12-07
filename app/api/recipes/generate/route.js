@@ -89,9 +89,13 @@ export async function POST(request) {
     );
   } catch (error) {
     console.error("Recipe generation error:", error);
-    return NextResponse.json(
-      { error: "Failed to generate recipe. Please try again." },
-      { status: 500 }
-    );
+    const status = error?.status || 500;
+    const message =
+      status === 403
+        ? "Gemini API key permission denied (free tier unavailable on this Google Cloud project). Please update GEMINI_API_KEY in .env."
+        : status === 429
+        ? "Gemini API rate limit exceeded. Please wait a moment and try again."
+        : "Failed to generate recipe. Please try again.";
+    return NextResponse.json({ error: message }, { status });
   }
 }
