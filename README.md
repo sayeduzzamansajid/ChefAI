@@ -2,7 +2,9 @@
 
 ChefAI is a full-stack Next.js App Router application powered by **Google Gemini AI**, **Unsplash API**, and **MongoDB Atlas**. Enter a dish name or list the ingredients you have on hand, and ChefAI generates a structured, step-by-step recipe with nutrition facts, realistic food photography, database caching, and personal cookbook management.
 
-![ChefAI UI](./public/UI.png)
+**[Try ChefAI live on Vercel](https://chefai-khaki.vercel.app)**
+
+![ChefAI recipe generator](./public/UI%20Updated.png)
 
 ## Features
 
