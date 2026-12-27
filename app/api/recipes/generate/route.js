@@ -45,7 +45,20 @@ export async function POST(request) {
     }
 
     // Validate prompt and generate structured recipe via Gemini
-    const aiResult = await generateRecipeFromPrompt(rawPrompt.trim());
+    let aiResult;
+    try {
+      aiResult = await generateRecipeFromPrompt(rawPrompt.trim());
+    } catch (error) {
+      const status = error?.status;
+      if (error?.code === "MISSING_GEMINI_KEY" || status === 401 || status === 403) {
+        console.error("Recipe generation error: Gemini access failed. Check GEMINI_API_KEY and project permissions.", status ?? error.code);
+        return NextResponse.json(
+          { error: "Recipe generation is unavailable because the server cannot authenticate with Gemini. Please contact the site owner." },
+          { status: 503 }
+        );
+      }
+      throw error;
+    }
 
     if (!aiResult.isValidFoodPrompt || !aiResult.recipe) {
       return NextResponse.json(
@@ -91,9 +104,7 @@ export async function POST(request) {
     console.error("Recipe generation error:", error);
     const status = error?.status || 500;
     const message =
-      status === 403
-        ? "Gemini API key permission denied (free tier unavailable on this Google Cloud project). Please update GEMINI_API_KEY in .env."
-        : status === 429
+      status === 429
         ? "Gemini API rate limit exceeded. Please wait a moment and try again."
         : "Failed to generate recipe. Please try again.";
     return NextResponse.json({ error: message }, { status });
